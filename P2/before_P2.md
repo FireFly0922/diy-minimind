@@ -24,3 +24,44 @@ BPE如何进行训练？\
 
 其中，EOS 很重要，模型需要学习到"在合适的位置下一个token是EOS"
 
+### 读取文件
+
+我们需要先加载一个jsonl文件，jsonl文件中每一行都是一个json对象\
+我们需要提取的是`text`字段中的正文，而不是将{"text": ...}整段json语句当作训练文本
+
+| API | 用途 |
+| --- | --- |
+| `json.dump(obj, file)` | 写入 JSON 文件 |
+| `json.load(file)` | 从 JSON 文件读取 |
+| `piece.hex()` | 将字节片段转成可保存的十六进制字符串 |
+| `bytes.fromhex(text)` | 恢复字节片段 |
+
+`raw = text.encode("utf-8")`可以将文字解码成utf-8格式
+
+### 用类保存配置与运行状态
+
+```python
+class Shelf:
+    items: list[str]  # 类型标注说明这里应该存什么
+
+    def __init__(self, capacity: int = 4):
+        if capacity <= 0:
+            raise ValueError("capacity must be positive")
+        self.capacity = capacity
+        self.items = []
+
+    @property
+    def size(self) -> int:
+        return len(self.items)
+
+a = Shelf()
+b = Shelf(capacity=8)
+a.items.append("book")
+
+print(a.capacity, a.size)  # 4 1
+print(b.capacity, b.size)  # 8 0
+```
+
+## 前置语法与api
+
+我认为BPE分词器最好的学习方式是看实现，并尝试解释每一行内容，这里使用卡帕西的实现

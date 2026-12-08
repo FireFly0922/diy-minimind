@@ -278,12 +278,33 @@ softmax得到概率:$`p_i = \frac{e^z_i}{\sum_j e^{z_j}}`$\
 记正确类为y,Cross-Entropy Loss为$`L = -\log{p_y}`$\
 对应softmax得到的概率为$`L = -\log(\frac{e^{z_y}}{\sum_j e^{z_j}}) = z_y - \log{\sum_j e^{z_j}}`$\
 对比NLLLoss,取正确类的位置并加负号 : $`L = -\mathrm{log\_softmax}(z)_y`$
+
 ```math
 \mathrm{CrossEntropyLoss}(z,y) = \mathrm{NLLLoss}(\mathrm{log\_softmax}(z),y)
 ```
+
 其实在Cross-Entropy内部已经实现了log_softmax，所以直接接收logits即可
 
 ## AdamW
+
+### Adam 优化器原理
+
+#### (i) momentum 机制
+
+minibatch : 实际训练时经常只选择部分样本进行训练，用于计算$\nabla J_{minibatch}$ \
+但是实际训练时不同的 minibatch 会有噪声，从而使梯度抖动。\
+momentum 使用$$m_{t+1} = \beta_1 m_t + (1-\beta_1)\nabla_{\theta_t}J_{minibatch}(\theta_t)$$
+momentum 通过$\beta$对新一 batch 梯度更新的情况和过去的梯度进行控制，防止每一batch梯度更新时抖动过严重\
+不同 batch 的梯度都是对真实整体下降方向的带噪声估计，momentum 通过累计历史方向，将上下波动削弱，从而降低噪声带来的方差，得到最终长期一致的下降趋势
+
+#### (ii) 自适应学习率
+
+一个模型具有很多参数，这些参数不同维度的历史梯度尺度不同，假如对1000和0.01都使用同样的学习率$\alpha$进行更新，就会导致有的参数更新非常猛，有的方向几乎不动
+$$v_{t+1} = \beta_2v_t + (1 - \beta_2)(g_t \odot g_t)$$
+参数更新$$\theta_{t+1} = \theta_t - \alpha \frac{m_{t+1}}{\sqrt{v_{t+1}}}$$
+每次更新的量其实是$\alpha \frac{m_{t+1}}{\sqrt{v_{t+1}}}$，注意到这一步$m_{t+1}$和$\sqrt{v_{t+1}}$尺度一样，也就是进行了一个类似归一化的操作，将大小不同的参数放缩到了同一尺度上，方便$\alpha$更新
+
+### 接口展示
 
 ```python
 torch.optim.AdamW(
@@ -295,7 +316,6 @@ torch.optim.AdamW(
 )
 ```
 
-这里只展示接口，AdamW的原理在本地资料 `CS224N_projects/Assignment2/task.md`（不上传 GitHub）的`2.(a)`中有过详细解释
 
 ## 模型训推组成
 
