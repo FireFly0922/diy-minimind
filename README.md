@@ -1,7 +1,5 @@
 # MiniLM 学习规划
 
-对应总路线的第一阶段；后续依次为 cpp-llm-engine、zero-to-sglang、CS106L。总览见 [学习路线](docs/learning-roadmap.md)。
-
 ## 目标与当前进度
 
 亲手实现一个 Decoder-only Transformer，完成预训练和后训练，得到能进行基本中文对话、遵循简单指令，并在有限任务上表现出可测能力的小语言模型。
@@ -67,4 +65,4 @@ RLHF 是利用人类反馈的训练范式，PPO 是可用算法之一；RLVR 按
 
 ## 目录说明
 
-本仓库的 MiniLM 项目入口是 [README.md](README.md)，目录与阶段状态见 [filetree.md](filetree.md)，四阶段总路线保存在 [docs/learning-roadmap.md](docs/learning-roadmap.md)。
+本仓库的 MiniLM 项目入口是 [README.md](README.md)，目录与阶段状态见 [filetree.md](filetree.md)。
