@@ -1,0 +1,49 @@
+{
+  "schema": "minimind-rl-audit-v1",
+  "rlaif": {
+    "sha256": "8c6634db971fa34b0217f7db4f7c30684f57d20bbb771eb717f1b5aeacb089ba",
+    "rows": 19502,
+    "ends_before_placeholder_not_user": 4,
+    "multi_user_turns": 13503,
+    "with_tools": 0,
+    "with_gt": 0,
+    "tools_gt_presence_mismatch": 0,
+    "without_tools_or_gt": 19502,
+    "unique_prompts": 19404,
+    "duplicate_rows": 98,
+    "gt_item_counts": {
+      "0": 19502
+    },
+    "declared_tool_rows": {}
+  },
+  "agent_rl": {
+    "sha256": "cb96bcc8096aecc5eccaab858f75d5ace1dc22da2302c2230457e29744a761ab",
+    "rows": 39988,
+    "ends_before_placeholder_not_user": 1,
+    "multi_user_turns": 23988,
+    "with_tools": 20000,
+    "with_gt": 20000,
+    "tools_gt_presence_mismatch": 0,
+    "without_tools_or_gt": 19988,
+    "unique_prompts": 38546,
+    "duplicate_rows": 1442,
+    "gt_item_counts": {
+      "0": 19988,
+      "1": 7378,
+      "2": 5569,
+      "3": 3577,
+      "4": 1839,
+      "5": 824,
+      "6": 813
+    },
+    "declared_tool_rows": {
+      "calculate_math": 9947,
+      "translate_text": 9792,
+      "get_current_time": 9804,
+      "get_current_weather": 9847,
+      "unit_converter": 9712,
+      "get_exchange_rate": 9850
+    }
+  },
+  "shared_unique_prompts": 425
+}

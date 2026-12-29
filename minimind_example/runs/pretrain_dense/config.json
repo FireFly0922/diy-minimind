@@ -1,0 +1,43 @@
+{
+  "data": {
+    "source": "pretrain_t2t.jsonl",
+    "sha256": "31efc9a6fa7430769c0e78cde1c8ec0273ac7bbad20614c0ee58bccef327cc9d",
+    "max_length": 340,
+    "val_ratio": 0.001,
+    "seed": 42,
+    "skipped_empty": 0,
+    "splits": {
+      "train": {
+        "documents": 8460345,
+        "input_tokens": 1773227912,
+        "targets": 1764767567,
+        "truncated_tokens": 441884350
+      },
+      "val": {
+        "documents": 8482,
+        "input_tokens": 1786688,
+        "targets": 1778206,
+        "truncated_tokens": 422474
+      }
+    },
+    "tokenizer_sha256": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668"
+  },
+  "budget": {
+    "effective_batch": 256,
+    "micro_batches_per_epoch": 264386,
+    "steps_per_epoch": 33049,
+    "last_batch": 57,
+    "total_steps": 66098,
+    "total_targets": 3529535134,
+    "total_input_tokens": 3546455824,
+    "max_length": 340
+  },
+  "epochs": 2,
+  "batch_size": 32,
+  "accumulation_steps": 8,
+  "seed": 42,
+  "lr": 0.0005,
+  "warmup_ratio": 0.0,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0
+}

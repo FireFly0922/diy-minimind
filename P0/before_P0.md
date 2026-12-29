@@ -1,6 +1,7 @@
 # 极简pytorch教程
 
-before Part0, something need to know
+"What I cannot create, I do not understand."\
+— Richard Feynman
 
 ## tensor常用API
 

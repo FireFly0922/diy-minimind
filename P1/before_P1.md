@@ -1,6 +1,7 @@
 # Transformer
 
-Attention is all you need !
+Attention is all you need !\n
+— Vaswani et al., Attention Is All You Need (NeurIPS 2017)
 
 ## embedding
 
@@ -406,6 +407,73 @@ print("output:", output.shape)
 print("weights:", weights.shape)
 ```
 
+## Grouped-Query Attention
+
+分组查询注意力(简称GQA)，minimind-3 dense的架构中使用这种方法，之前的MHA让每个Q投配一个K和一个V头，而GQA让同一组(2个)Q共享一对KV\
+按照Minimind-3 Dense的设置 : 8个Q头，4个KV头，每头96维，按照之前的定义，输入为[B, T, C]，$C = 96  \times 8 = 768$
+
+```python
+import torch
+import torch.nn.functional as F
+
+torch.manual_seed(42)
+
+B, T, C = 2, 4, 8
+H_q, H_kv = 4, 2
+D = C // H_q  # 每个头 2 维
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+dtype = torch.float16 if device.type == "cuda" else torch.float32
+
+# SDPA 的布局是 [batch, heads, seq_len, head_dim]
+q = torch.randn(B, H_q, T, D, device=device, dtype=dtype)
+k = torch.randn(B, H_kv, T, D, device=device, dtype=dtype)
+v = torch.randn(B, H_kv, T, D, device=device, dtype=dtype)
+
+if device.type == "cuda":
+    heads = F.scaled_dot_product_attention(
+        q, k, v,
+        is_causal=True,
+        dropout_p=0.0,
+        enable_gqa=True,
+    )
+else:
+    # KV 头顺序从 [0, 1] 扩为 [0, 0, 1, 1]。
+    group_size = H_q // H_kv
+    heads = F.scaled_dot_product_attention(
+        q,
+        k.repeat_interleave(group_size, dim=1),
+        v.repeat_interleave(group_size, dim=1),
+        is_causal=True,
+        dropout_p=0.0,
+    )
+
+# [B, H_q, T, D] → [B, T, H_q, D] → [B, T, C]
+merged = heads.transpose(1, 2).reshape(B, T, C)
+
+print("q:", q.shape)             # torch.Size([2, 4, 4, 2])
+print("k, v:", k.shape, v.shape) # torch.Size([2, 2, 4, 2]) 各一份
+print("heads:", heads.shape)     # torch.Size([2, 4, 4, 2])
+print("merged:", merged.shape)   # torch.Size([2, 4, 8])
+```
+
+## 对比GQA和MHA
+
+对比MHA和GQA,以当前场景下8个Q头、每头96维为例，假设KV Cache使用BF16格式，每个元素占2个字节：
+
+| 方法 | KV 头数 | Q 头如何使用 KV | 每层、每 token 的 KV Cache |
+| --- | ---: | --- | --- |
+| **MHA** 多头注意力 | 8 | 每个 Q 头有独立的一对 K/V | $2(K\&V) \times H(\text{KV头数}) \times W(\text{头宽}) \times \text{每元素字节数} = 3072$ 字节 |
+| **GQA** 分组查询注意力 | 4 | 每两个 Q 头共享一对 K/V | $2(K\&V) \times H(\text{KV头数}) \times W(\text{头宽}) \times \text{每元素字节数} = 1536$ 字节 |
+
+在设计模型结构时，应该如何选择使用哪种注意力优化方法呢？\
+**省掉了什么？改变了什么？在哪个场景下兑现收益？**\
+例如 : 需要同时处理32个请求，每条缓存8192个token，GPU可供KV Cache使用4GiB的显存，32条序列下GQA需要3GiB，MHA需要6GiB\
+所以在这个场景下使用GQA省掉了3GiB的KV缓存容量；改变了历史token提供给各个头的KV表示，需要使用具体任务检验；当前在显存容量上就可以兑现收益，但还需要压测32条请求能不能达到延迟要求。\
+所以简单来说，选择Attention优化方式就是在实际任务、硬件、并发、延迟等多个因素要求下进行决策
+
+GQA和MHA这两种方法都是常见的Attention优化方法，我们这里只进行这两种方法的对比和介绍，其它如：多头潜在注意力(MLA)，滑动窗口注意力(SWA)，动态稀疏注意力(DSA)……可以自己探索学习，还有很多有趣的Attention优化技巧！
+
 ## 旋转位置编码(RoPE)
 
 之前学过绝对位置编码，RoPE也是一种让Attention理解词语"位置"的方法\
@@ -563,6 +631,88 @@ y = norm(x)
 上面手写版的RMSNorm中，为什么要转换成float32 ?\
 用低精度保存和计算，但是敏感的操作还是需要使用高精度，如“平方和、均值、倒数平方根等统计操作”，这样的操作比如还有：RMSNorm/LayerNorm中的统计量；softmax中的内部运算等
 
+### Q/K Norm
+
+上面完整RMSNorm计算如下：
+
+```math
+\mathrm{RMSNorm}(x) = \gamma\odot\frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d}x_i^2+\epsilon}}
+```
+
+```math
+s(q, k) = \frac{q^{\top}k}{\sqrt{d}} = \frac{||q||_2 ||k||_2}{\sqrt{d}} \cos \theta
+```
+
+可以看到经过RMSNorm投影的向量被拆开成了表示相似度的$\theta$和由L2范数计算的向量长度$\frac{||q||_2 ||k||_2}{\sqrt d}$，注意力分数由这两者乘积共同决定，如果某个k的$||k||_2$很大，即使两个token的方向($\cos \theta$非常小)，也会得到较大的乘积，从而会被softmax分配较高的分数，也就是获得较大的注意力权重(这种情况一般是"注意力尖峰")\
+所以假如对q和k都进行RMSNorm，$\gamma = 1$，忽略$\epsilon$下：
+
+```math
+s_{Q/K RMSNorm}(q, k) \approx \frac{(\sqrt{d} \text{L2Norm}(q))^\top (\sqrt{d} \text{L2Norm(k)})}{\sqrt{d}} = \sqrt{d} \cos \theta
+```
+
+在minimind中，实现Q/K Norm的代码示例如下：
+
+```python
+import math
+
+import torch
+from torch import nn
+
+
+class ManualRMSNorm(nn.Module):
+    def __init__(self, dim: int, eps: float = 1e-6):
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x_float = x.float()
+
+        # keepdim=True 保留末维，结果可以广播回 x。
+        mean_square = x_float.square().mean(dim=-1, keepdim=True)
+        inverse_rms = torch.rsqrt(mean_square + self.eps)
+
+        normalized = x_float * inverse_rms
+        scaled = normalized * self.weight.float()
+        return scaled.to(dtype=x.dtype)
+
+
+class QKRMSNorm(nn.Module):
+    def __init__(self, head_dim: int, eps: float = 1e-6):
+        super().__init__()
+        self.q_norm = ManualRMSNorm(head_dim, eps)
+        self.k_norm = ManualRMSNorm(head_dim, eps)
+
+    def forward(
+        self, q: torch.Tensor, k: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        # q: [B, Hq, T, D]
+        # k: [B, Hkv, T, D]
+        return self.q_norm(q), self.k_norm(k)
+```
+
+### 如何选择归一化方法
+
+在设计模型结构时，归一化是很重要的，也有很多归一化方法，如 : RMSNorm, LayerNorm, Pre/Post-Norm等
+
+#### RMSNorm与LayerNorm
+
+记均值$\mu=\operatorname{mean}(x)$，方差 $\sigma^2=\operatorname{mean}((x-\mu)^2)$
+$$\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta$$
+$$\text{RMSNorm}(x) = \gamma \odot \frac{x}{\sqrt{\sigma^2 + \mu^2 + \epsilon}}$$
+我们可以理解为LayerNorm消除所有维度上下平移的分量(eg:[1, 2]和[11, 12]是一样的)，而RMSNorm会将这个分量也纳入尺度计算\
+
+- 选 LayerNorm，意味着你希望子层对所有特征共同增加的偏移不敏感。一个很大的公共偏移可以被直接消除，剩下的特征差异按各自的方差定标。
+- 选 RMSNorm，意味着你希望控制向量整体尺度，同时允许均值分量参与后续投影。它省去中心化所需的统计与减法，实际吞吐收益要结合所用内核测量
+
+#### Pre-Norm与Post-Norm
+
+| 放置方式 | 一个残差子层的公式 | 结构特点 |
+| --- | --- | --- |
+| **Pre-Norm** | $y=x+F(N(x))$ | 子层读取归一化后的输入，残差有一条直接相加的路径。 |
+| **Post-Norm** | $y=N(x+F(x))$ | 子层输出与残差相加后，整体再归一化。每层传给下一层的状态都经过这一步。 |
+| **子层前后都归一化** | $y=x+N_2(F(N_1(x)))$ | 在进入子层前调整输入尺度，在残差相加前也调整子层输出尺度。Gemma 2 的 attention 和 FFN 都采用了这种放置方式。 |
+
 ### FFN层
 
 在transformer中，FFN(前馈网络)负责对每个token内部特征进行非线性加工, 其在transformer block中一般先让Attention混合不同token, 之后将混合了不同token的结果交给FFN层\
@@ -686,3 +836,37 @@ loss = F.cross_entropy(
 至此，我们可以开始进行`Tiny_transformer`的内容了，其实就是将前面学习过的"块"拼起来，由于不熟悉结构，可能直接从零开始写有点困难, 可以参考[before_Tiny_transformer.py](02_block/before_Tiny_transformer.py)中的接口，手动实现一遍细节
 
 完整的`Tiny_transformer`实现在[Tiny_transformer.py](02_block/Tiny_transformer.py)
+
+## 完整minimind-3 dense前向
+
+完整前向可以概括为：\
+token IDs [B,T] → Token Embedding → x [B,T,768] → Decoder Block 1 → Decoder Block 2 → ... → Decoder Block 8 → Final RMSNorm → [B,T,768] → LM Head → logits [B,T,6400]
+
+下面展开讲解
+
+### Token ID 到 [B, T, 768]
+
+由于embedding的权重表是[6400, 768]，通过embedding将原本的[B, T]的token_ids映射为[B, T, 768]\
+这里可能不太方便理解，可以在代码中学习
+
+### Decoder Block
+
+```text
+x [B,T,768] ──┬──→ RMSNorm(768) → GQA ────┐
+              └───────────────────────────┴→ 相加 → h [B,T,768]
+
+h [B,T,768] ──┬──→ RMSNorm(768) → SwiGLU ─┐
+              └───────────────────────────┴→ 相加 → y [B,T,768]
+```
+
+在第一条路的GQA中，对QK进行Q/K Norm后进行RoPE，和v直接一起计算因果注意力\
+虽然GQA中两个Q共享一组K/V，但是每个Q都会得到一个输出，合并头后进行一个线性层用于混合，得到o_proj [B, T, 768]\
+h = o_proj + x
+
+```text
+                          ┌→ gate_proj → [B,T,2432] → SiLU ─┐
+RMSNorm(h) [B,T,768] ─────┤                                 ├→ 逐元素乘法
+                          └→ up_proj   → [B,T,2432] ────────┘
+    → down_proj [B,T,768]
+```
+

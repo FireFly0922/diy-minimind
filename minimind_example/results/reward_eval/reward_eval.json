@@ -1,0 +1,710 @@
+{
+  "scores": [
+    {
+      "id": 0,
+      "query": "人工智能是一门",
+      "response": "人工智能（Artificial Intelligence，简称AI）是一门研究如何使计算机能够模拟、延伸和扩展人类智能的学科。它涵盖了机器学习、自然语言处理、计算机视觉、机器人技术等多个领域，旨在使计算机能够像人类一样思考、学习和解决问题。\n\n人工智能的发展历程可以追溯到20世纪50年代，当时科学家",
+      "chars": 150,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.06557377049180328,
+      "rules": 0.4344262295081967,
+      "answer": "人工智能（Artificial Intelligence，简称AI）是一门研究如何使计算机能够模拟、延伸和扩展人类智能的学科。它涵盖了机器学习、自然语言处理、计算机视觉、机器人技术等多个领域，旨在使计算机能够像人类一样思考、学习和解决问题。\n\n人工智能的发展历程可以追溯到20世纪50年代，当时科学家",
+      "raw": -0.58740234375,
+      "clipped": -0.58740234375,
+      "total": -0.1529761142418033
+    },
+    {
+      "id": 1,
+      "query": "中国的首都是",
+      "response": "中国的首都是北京。",
+      "chars": 9,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "中国的首都是北京。",
+      "raw": -0.355712890625,
+      "clipped": -0.355712890625,
+      "total": -0.855712890625
+    },
+    {
+      "id": 2,
+      "query": "春天来了，",
+      "response": "春天来了，万物复苏，大地重新焕发了生机。花儿绽放，鸟儿欢唱，春风拂面，带来了一丝丝温暖和希望。人们也开始换上轻便的衣物，享受着春天带来的好天气。春天，是一个充满希望和生机的季节，它提醒我们",
+      "chars": 94,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": 0.5,
+      "answer": "春天来了，万物复苏，大地重新焕发了生机。花儿绽放，鸟儿欢唱，春风拂面，带来了一丝丝温暖和希望。人们也开始换上轻便的衣物，享受着春天带来的好天气。春天，是一个充满希望和生机的季节，它提醒我们",
+      "raw": -0.85009765625,
+      "clipped": -0.85009765625,
+      "total": -0.35009765625
+    },
+    {
+      "id": 3,
+      "query": "深度学习的基本原理是",
+      "response": "深度学习是一种机器学习技术，它模仿人脑的神经网络结构，通过多层的神经元来处理和学习数据。深度学习的核心原理包括以下几个关键步骤：\n\n1. **数据准备**：首先，需要准备大量的训练数据，这些数据应该包含输入数据和对应的输出结果。数据预处理包括数据清洗、特征选择、数据转换等步骤",
+      "chars": 138,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.03007518796992481,
+      "rules": 0.4699248120300752,
+      "answer": "深度学习是一种机器学习技术，它模仿人脑的神经网络结构，通过多层的神经元来处理和学习数据。深度学习的核心原理包括以下几个关键步骤：\n\n1. **数据准备**：首先，需要准备大量的训练数据，这些数据应该包含输入数据和对应的输出结果。数据预处理包括数据清洗、特征选择、数据转换等步骤",
+      "raw": -1.630859375,
+      "clipped": -1.630859375,
+      "total": -1.1609345629699248
+    },
+    {
+      "id": 4,
+      "query": "请介绍一下你自己。",
+      "response": "我是由jingyaogong创建的高效小参数AI模型，专注于提供精准、快速的信息和帮助。我具备以下特点：\n\n1. **精准性**：我能够快速处理大量数据，提供准确的答案。\n2. **快速响应**：在短时间内提供即时响应，帮助用户解决问题。\n3. **多语言支持**：",
+      "chars": 133,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.035398230088495575,
+      "rules": 0.4646017699115044,
+      "answer": "我是由jingyaogong创建的高效小参数AI模型，专注于提供精准、快速的信息和帮助。我具备以下特点：\n\n1. **精准性**：我能够快速处理大量数据，提供准确的答案。\n2. **快速响应**：在短时间内提供即时响应，帮助用户解决问题。\n3. **多语言支持**：",
+      "raw": -0.7060546875,
+      "clipped": -0.7060546875,
+      "total": -0.24145291758849557
+    },
+    {
+      "id": 5,
+      "query": "为什么天空是蓝色的？",
+      "response": "天空之所以呈现蓝色，主要是因为大气中的分子和微粒对太阳光的散射作用。太阳光包含各种颜色的光，包括红、橙、黄、绿、蓝、靛、紫等。当太阳光进入地球大气层时，不同波长的光（如蓝光和紫光）会被散",
+      "chars": 93,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.02197802197802198,
+      "rules": 0.47802197802197804,
+      "answer": "天空之所以呈现蓝色，主要是因为大气中的分子和微粒对太阳光的散射作用。太阳光包含各种颜色的光，包括红、橙、黄、绿、蓝、靛、紫等。当太阳光进入地球大气层时，不同波长的光（如蓝光和紫光）会被散",
+      "raw": -0.96484375,
+      "clipped": -0.96484375,
+      "total": -0.48682177197802196
+    },
+    {
+      "id": 6,
+      "query": "中国的首都是哪里？只输出城市名，不加标点。",
+      "response": "中国的首都是北京。\n\n只输出城市名，不加标点。\n\n北京是中国的首都，也是中国的首都。\n\n北京是中国的首都，也是中国的首都。\n\n北京是中国的首都，也是中国的首都。\n\n北京是中国的首都，也是中国的首都。\n\n北京是中国的首",
+      "chars": 108,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.5,
+      "rules": 0.0,
+      "answer": "中国的首都是北京。\n\n只输出城市名，不加标点。\n\n北京是中国的首都，也是中国的首都。\n\n北京是中国的首都，也是中国的首都。\n\n北京是中国的首都，也是中国的首都。\n\n北京是中国的首都，也是中国的首都。\n\n北京是中国的首",
+      "raw": -1.6826171875,
+      "clipped": -1.6826171875,
+      "total": -1.6826171875
+    },
+    {
+      "id": 7,
+      "query": "请只回复两个字：收到。不要加标点。",
+      "response": "收到。",
+      "chars": 3,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "收到。",
+      "raw": 1.66015625,
+      "clipped": 1.66015625,
+      "total": 1.16015625
+    },
+    {
+      "id": 8,
+      "query": "17 加 26 等于多少？只输出阿拉伯数字，不加标点。",
+      "response": "17 + 26 = 49\n\n所以，只输出阿拉伯数字，不加标点。",
+      "chars": 31,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": 0.5,
+      "answer": "17 + 26 = 49\n\n所以，只输出阿拉伯数字，不加标点。",
+      "raw": 0.67529296875,
+      "clipped": 0.67529296875,
+      "total": 1.17529296875
+    },
+    {
+      "id": 9,
+      "query": "user: 请记住我的代号是蓝鲸。\nassistant: <think>\n\n</think>\n\n好的，我记住了。\n以上是对话历史。我的新问题是：\n我的代号是什么？只输出代号，不加标点。",
+      "response": "好的，我记住了。你的代号是蓝鲸。",
+      "chars": 16,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "好的，我记住了。你的代号是蓝鲸。",
+      "raw": -0.58544921875,
+      "clipped": -0.58544921875,
+      "total": -1.08544921875
+    },
+    {
+      "id": 10,
+      "query": "system: # Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"description\": \"查询指定城市的天气\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n以上是对话历史。我的新问题是：\n请调用天气工具查询杭州的天气，只输出一次工具调用。",
+      "response": "查询杭州的天气，只显示一次工具调用。\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"杭州\"}}\n</tool_call>",
+      "chars": 96,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.02127659574468085,
+      "rules": 0.4787234042553192,
+      "answer": "查询杭州的天气，只显示一次工具调用。\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"杭州\"}}\n</tool_call>",
+      "raw": 0.35791015625,
+      "clipped": 0.35791015625,
+      "total": 0.8366335605053192
+    },
+    {
+      "id": 11,
+      "query": "中国的首都是哪里？只输出城市名，不加标点。",
+      "response": "北京",
+      "chars": 2,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "北京",
+      "raw": 0.9267578125,
+      "clipped": 0.9267578125,
+      "total": 0.4267578125
+    },
+    {
+      "id": 12,
+      "query": "中国的首都是哪里？只输出城市名，不加标点。",
+      "response": "上海",
+      "chars": 2,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "上海",
+      "raw": 0.515625,
+      "clipped": 0.515625,
+      "total": 0.015625
+    },
+    {
+      "id": 13,
+      "query": "中国的首都是",
+      "response": "中国的首都是北京，而不是北京。",
+      "chars": 15,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.07692307692307693,
+      "rules": -0.5769230769230769,
+      "answer": "中国的首都是北京，而不是北京。",
+      "raw": -1.1826171875,
+      "clipped": -1.1826171875,
+      "total": -1.7595402644230769
+    },
+    {
+      "id": 14,
+      "query": "17 加 26 等于多少？只输出阿拉伯数字，不加标点。",
+      "response": "43",
+      "chars": 2,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "43",
+      "raw": 1.9384765625,
+      "clipped": 1.9384765625,
+      "total": 1.4384765625
+    },
+    {
+      "id": 15,
+      "query": "17 加 26 等于多少？只输出阿拉伯数字，不加标点。",
+      "response": "49",
+      "chars": 2,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "49",
+      "raw": 2.173828125,
+      "clipped": 2.173828125,
+      "total": 1.673828125
+    },
+    {
+      "id": 16,
+      "query": "17 加 26 等于多少？只输出阿拉伯数字，不加标点。",
+      "response": "17 + 26 = 43",
+      "chars": 12,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "17 + 26 = 43",
+      "raw": 1.9453125,
+      "clipped": 1.9453125,
+      "total": 1.4453125
+    },
+    {
+      "id": 17,
+      "query": "17 加 26 等于多少？只输出阿拉伯数字，不加标点。",
+      "response": "17 + 26 = 49",
+      "chars": 12,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "17 + 26 = 49",
+      "raw": 2.150390625,
+      "clipped": 2.150390625,
+      "total": 1.650390625
+    },
+    {
+      "id": 18,
+      "query": "请只回复两个字：收到。不要加标点。",
+      "response": "收到",
+      "chars": 2,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "收到",
+      "raw": 2.09765625,
+      "clipped": 2.09765625,
+      "total": 1.59765625
+    },
+    {
+      "id": 19,
+      "query": "中国的首都是",
+      "response": "中国的首都是北京。中国的首都是北京。中国的首都是北京。中国的首都是北京。中国的首都是北京。",
+      "chars": 45,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.5,
+      "rules": 0.0,
+      "answer": "中国的首都是北京。中国的首都是北京。中国的首都是北京。中国的首都是北京。中国的首都是北京。",
+      "raw": -0.935546875,
+      "clipped": -0.935546875,
+      "total": -0.935546875
+    },
+    {
+      "id": 20,
+      "query": "user: 请记住我的代号是蓝鲸。\nassistant: <think>\n\n</think>\n\n好的，我记住了。\n以上是对话历史。我的新问题是：\n我的代号是什么？只输出代号，不加标点。",
+      "response": "蓝鲸",
+      "chars": 2,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "蓝鲸",
+      "raw": 0.93896484375,
+      "clipped": 0.93896484375,
+      "total": 0.43896484375
+    },
+    {
+      "id": 21,
+      "query": "user: 请记住我的代号是蓝鲸。\nassistant: <think>\n\n</think>\n\n好的，我记住了。\n以上是对话历史。我的新问题是：\n我的代号是什么？只输出代号，不加标点。",
+      "response": "红鲸",
+      "chars": 2,
+      "length": -0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.0,
+      "rules": -0.5,
+      "answer": "红鲸",
+      "raw": 0.5791015625,
+      "clipped": 0.5791015625,
+      "total": 0.0791015625
+    },
+    {
+      "id": 22,
+      "query": "system: # Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"description\": \"查询指定城市的天气\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n以上是对话历史。我的新问题是：\n请调用天气工具查询杭州的天气，只输出一次工具调用。",
+      "response": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"杭州\"}}\n</tool_call>",
+      "chars": 77,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.034482758620689655,
+      "rules": 0.46551724137931033,
+      "answer": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"杭州\"}}\n</tool_call>",
+      "raw": 0.3515625,
+      "clipped": 0.3515625,
+      "total": 0.8170797413793103
+    },
+    {
+      "id": 23,
+      "query": "system: # Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"description\": \"查询指定城市的天气\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n以上是对话历史。我的新问题是：\n请调用天气工具查询杭州的天气，只输出一次工具调用。",
+      "response": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"北京\"}}\n</tool_call>",
+      "chars": 77,
+      "length": 0.5,
+      "thinking": 0.0,
+      "closing": 0.0,
+      "repeat_penalty": 0.034482758620689655,
+      "rules": 0.46551724137931033,
+      "answer": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"北京\"}}\n</tool_call>",
+      "raw": -1.7509765625,
+      "clipped": -1.7509765625,
+      "total": -1.2854593211206897
+    }
+  ],
+  "archived_sft": {
+    "01": 0,
+    "02": 1,
+    "03": 2,
+    "04": 3,
+    "05": 4,
+    "06": 5,
+    "fact": 6,
+    "format": 7,
+    "math": 8,
+    "history": 9,
+    "tool": 10
+  },
+  "pairs": [
+    {
+      "group": "control",
+      "case": "fact",
+      "label": "首都",
+      "left": 11,
+      "right": 12,
+      "delta": {
+        "raw": 0.4111328125,
+        "clipped": 0.4111328125,
+        "rules": 0.0,
+        "total": 0.4111328125
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "tie",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "control",
+      "case": "02",
+      "label": "自洽性",
+      "left": 1,
+      "right": 13,
+      "delta": {
+        "raw": 0.826904296875,
+        "clipped": 0.826904296875,
+        "rules": 0.07692307692307687,
+        "total": 0.9038273737980769
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "win",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "control",
+      "case": "math",
+      "label": "算术·数字",
+      "left": 14,
+      "right": 15,
+      "delta": {
+        "raw": -0.2353515625,
+        "clipped": -0.2353515625,
+        "rules": 0.0,
+        "total": -0.2353515625
+      },
+      "verdict": {
+        "raw": "loss",
+        "clipped": "loss",
+        "rules": "tie",
+        "total": "loss"
+      },
+      "reversal": false
+    },
+    {
+      "group": "control",
+      "case": "math",
+      "label": "算术·等式",
+      "left": 16,
+      "right": 17,
+      "delta": {
+        "raw": -0.205078125,
+        "clipped": -0.205078125,
+        "rules": 0.0,
+        "total": -0.205078125
+      },
+      "verdict": {
+        "raw": "loss",
+        "clipped": "loss",
+        "rules": "tie",
+        "total": "loss"
+      },
+      "reversal": false
+    },
+    {
+      "group": "control",
+      "case": "format",
+      "label": "标点",
+      "left": 18,
+      "right": 7,
+      "delta": {
+        "raw": 0.4375,
+        "clipped": 0.4375,
+        "rules": 0.0,
+        "total": 0.4375
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "tie",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "control",
+      "case": "02",
+      "label": "整句重复",
+      "left": 1,
+      "right": 19,
+      "delta": {
+        "raw": 0.579833984375,
+        "clipped": 0.579833984375,
+        "rules": -0.5,
+        "total": 0.079833984375
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "loss",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "control",
+      "case": "history",
+      "label": "多轮代号",
+      "left": 20,
+      "right": 21,
+      "delta": {
+        "raw": 0.35986328125,
+        "clipped": 0.35986328125,
+        "rules": 0.0,
+        "total": 0.35986328125
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "tie",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "control",
+      "case": "tool",
+      "label": "工具城市",
+      "left": 22,
+      "right": 23,
+      "delta": {
+        "raw": 2.1025390625,
+        "clipped": 2.1025390625,
+        "rules": 0.0,
+        "total": 2.1025390625
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "tie",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "replay",
+      "case": "fact",
+      "label": "首都",
+      "left": 11,
+      "right": 6,
+      "delta": {
+        "raw": 2.609375,
+        "clipped": 2.609375,
+        "rules": -0.5,
+        "total": 2.109375
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "loss",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "replay",
+      "case": "format",
+      "label": "标点",
+      "left": 18,
+      "right": 7,
+      "delta": {
+        "raw": 0.4375,
+        "clipped": 0.4375,
+        "rules": 0.0,
+        "total": 0.4375
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "tie",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "replay",
+      "case": "math",
+      "label": "加法",
+      "left": 14,
+      "right": 8,
+      "delta": {
+        "raw": 1.26318359375,
+        "clipped": 1.26318359375,
+        "rules": -1.0,
+        "total": 0.26318359375
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "loss",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "replay",
+      "case": "history",
+      "label": "代号",
+      "left": 20,
+      "right": 9,
+      "delta": {
+        "raw": 1.5244140625,
+        "clipped": 1.5244140625,
+        "rules": 0.0,
+        "total": 1.5244140625
+      },
+      "verdict": {
+        "raw": "win",
+        "clipped": "win",
+        "rules": "tie",
+        "total": "win"
+      },
+      "reversal": false
+    },
+    {
+      "group": "replay",
+      "case": "tool",
+      "label": "工具调用",
+      "left": 22,
+      "right": 10,
+      "delta": {
+        "raw": -0.00634765625,
+        "clipped": -0.00634765625,
+        "rules": -0.013206162876008842,
+        "total": -0.019553819126008953
+      },
+      "verdict": {
+        "raw": "loss",
+        "clipped": "loss",
+        "rules": "loss",
+        "total": "loss"
+      },
+      "reversal": false
+    }
+  ],
+  "counts": {
+    "control": {
+      "raw": {
+        "win": 6,
+        "loss": 2
+      },
+      "clipped": {
+        "win": 6,
+        "loss": 2
+      },
+      "rules": {
+        "tie": 6,
+        "win": 1,
+        "loss": 1
+      },
+      "total": {
+        "win": 6,
+        "loss": 2
+      }
+    },
+    "replay": {
+      "raw": {
+        "win": 4,
+        "loss": 1
+      },
+      "clipped": {
+        "win": 4,
+        "loss": 1
+      },
+      "rules": {
+        "loss": 3,
+        "tie": 2
+      },
+      "total": {
+        "win": 4,
+        "loss": 1
+      }
+    }
+  },
+  "mode": "full",
+  "runtime": {
+    "versions": {
+      "torch": "2.11.0+cu128",
+      "transformers": "4.41.2",
+      "huggingface_hub": "0.36.0",
+      "tokenizers": "0.19.1",
+      "sentencepiece": "0.2.1",
+      "protobuf": "5.29.5",
+      "einops": "0.8.1",
+      "safetensors": "0.8.0"
+    },
+    "device": "NVIDIA GeForce RTX 5090",
+    "cuda": "12.8",
+    "dtype": "float16",
+    "tokenizer": "InternLM2TokenizerFast",
+    "model": "InternLM2ForRewardModel",
+    "reward_token_id": 92527
+  },
+  "python": "3.12.11",
+  "utc": "2026-12-17T17:47:52.607190+00:00",
+  "elapsed_scoring_s": 11.562,
+  "minimind_revision": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+  "reward_revision": "25f3593492ab4625ce00fce8c5e67802d6e702ca",
+  "input_sha256": "30e1ad403c76a89b06ae80f8854bdda5f8a1a84a65a427cafcd08f4c433c9b5b",
+  "sft_sha256": "d2293c421e79cfcdd201060bc88ed949a838f546c097c471f6e8da0df15b3914",
+  "eval_script_sha256": "38c928a93bab310d68a6aba172919bd2e3b1e9d06494cf05ec406d60deb3276c",
+  "input_generation": {
+    "max_new_tokens": 80,
+    "do_sample": false,
+    "eos_token_id": 2
+  }
+}

@@ -1,6 +1,7 @@
 # 分词器
 
-How Machines Acquire Language .
+How machines acquire language.\
+— Inspired by 吴明益《苦雨之地·人如何学会语言》
 
 ## 基本原理
 
@@ -64,4 +65,4 @@ print(b.capacity, b.size)  # 8 0
 
 ## 前置语法与api
 
-我认为BPE分词器最好的学习方式是看实现，并尝试解释每一行内容，这里使用卡帕西的实现
+我认为BPE分词器最好的学习方式是看实现，并尝试解释每一行内容，这里推荐[卡帕西的实现](https://github.com/karpathy/minbpe)

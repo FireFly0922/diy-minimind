@@ -11,3 +11,59 @@ __pycache__/
 /CS224N_projects/
 /cs336-2026/
 /CS336_projects/
+
+# MiniMind example only: cluster jobs and optional upstream comparison
+/minimind_example/*.pbs
+/minimind_example/*.o[0-9]*
+/minimind_example/*.e[0-9]*
+/minimind_example/MIGRATION.md
+/minimind_example/train_dense.py
+
+# Downloaded assets, local environments, weights and temporary files
+/minimind_example/dataset/
+/minimind_example/tokenizers/
+/minimind_example/p5_reward/
+/minimind_example/.venv/
+/minimind_example/.cache/
+/minimind_example/.env
+/minimind_example/**/checkpoints/
+/minimind_example/**/out/
+/minimind_example/**/*.pth
+/minimind_example/**/*.pt
+/minimind_example/**/*.safetensors
+/minimind_example/**/*.ckpt
+/minimind_example/**/*.log
+/minimind_example/**/*.whl
+
+# Keep only the four experiment configurations and figures
+/minimind_example/runs/**
+!/minimind_example/runs/pretrain_dense/
+!/minimind_example/runs/pretrain_dense/config.json
+!/minimind_example/runs/pretrain_dense/pretrain_loss.png
+!/minimind_example/runs/SFT/
+!/minimind_example/runs/SFT/config.json
+!/minimind_example/runs/SFT/image.png
+!/minimind_example/runs/SFT/sft_loss.png
+!/minimind_example/runs/GRPO/
+!/minimind_example/runs/GRPO/config.json
+!/minimind_example/runs/Agent/
+!/minimind_example/runs/Agent/config.json
+
+# Published evaluation records
+/minimind_example/results/**
+!/minimind_example/results/base_continuations.json
+!/minimind_example/results/base_replay.json
+!/minimind_example/results/base_terminal.png
+!/minimind_example/results/sft_comparison.json
+!/minimind_example/results/sft_continuations.json
+!/minimind_example/results/rl_data_audit.json
+!/minimind_example/results/grpo_comparison.json
+!/minimind_example/results/reward_eval/
+!/minimind_example/results/reward_eval/reward_eval.json
+!/minimind_example/results/reward_eval/summary.md
+!/minimind_example/results/dense_stages/
+!/minimind_example/results/dense_stages/comparison.json
+
+# Local notebooks and HTML reports
+/minimind_example/**/*.ipynb
+/minimind_example/**/*.html

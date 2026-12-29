@@ -1,0 +1,9 @@
+# P5 scoring process only. Linux x86_64, CPython 3.12, glibc >= 2.28.
+# Install with --no-deps --require-hashes --target p5_reward/_deps.
+# PyTorch, safetensors and shared packages come from the PT-SFT-CUDA environment.
+einops==0.8.1 --hash=sha256:919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737
+huggingface-hub==0.36.0 --hash=sha256:7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d
+protobuf==5.29.5 --hash=sha256:63848923da3325e1bf7e9003d680ce6e14b07e55d0473253a690c3a8b8fd6e61
+sentencepiece==0.2.1 --hash=sha256:0cdfecef430d985f1c2bcbfff3defd1d95dae876fbd0173376012d2d7d24044b
+tokenizers==0.19.1 --hash=sha256:7c9d5b6c0e7a1e979bec10ff960fae925e947aab95619a6fdb4c1d8ff3708ce3
+transformers==4.41.2 --hash=sha256:05555d20e43f808de1ef211ab64803cdb513170cef70d29a888b589caebefc67

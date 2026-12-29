@@ -1,0 +1,67 @@
+{
+  "stage": "full_sft",
+  "base": {
+    "file": "pretrain_768.pth",
+    "sha256": "de1e636fc64b79e55e3ad2252f84eec6ccc97b87ca27d2dee67292d226778e1e"
+  },
+  "data": {
+    "format": "sft-v1",
+    "source": "sft_t2t.jsonl",
+    "sha256": "b5dab3d590b3b4ae3bfeec891ba0c76b0de5acbec4f4b078dcd3912eb1735c79",
+    "tokenizer_sha256": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "chat_template_sha256": "97c6a9ef3f8d35044f435bb7773f1af160a7328ab6e8d2e9d67702941320a711",
+    "max_length": 768,
+    "seed": 42,
+    "val_ratio": 0.001,
+    "splits": {
+      "train": {
+        "documents": 4838181,
+        "input_tokens": 2793845266,
+        "targets": 2318737410,
+        "supervised_eos": 4438335,
+        "tool_documents": 142048,
+        "over_length": 1740783,
+        "truncated_tokens": 1062229684,
+        "truncated_targets": 1042755246,
+        "skipped_long_tools": 243251,
+        "skipped_no_targets": 23021
+      },
+      "val": {
+        "documents": 4685,
+        "input_tokens": 2696144,
+        "targets": 2248208,
+        "supervised_eos": 4274,
+        "tool_documents": 81,
+        "over_length": 1729,
+        "truncated_tokens": 1008802,
+        "truncated_targets": 987070,
+        "skipped_long_tools": 261,
+        "skipped_no_targets": 25
+      }
+    },
+    "skipped_empty": 0,
+    "skipped_reserved": 8,
+    "split_by": "user_messages",
+    "policy": "assistant_after_generation_prefix_through_eos",
+    "tokenization": "split_at_assistant_generation_boundary_v1"
+  },
+  "budget": {
+    "effective_batch": 128,
+    "micro_batches_per_epoch": 302387,
+    "steps_per_epoch": 37799,
+    "last_batch": 37,
+    "total_steps": 75598,
+    "total_targets": 4637474820,
+    "total_input_tokens": 5587690532,
+    "max_length": 768
+  },
+  "epochs": 2,
+  "batch_size": 16,
+  "accumulation_steps": 8,
+  "seed": 42,
+  "lr": 1e-05,
+  "warmup_ratio": 0.01,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "eval_every": 1000
+}

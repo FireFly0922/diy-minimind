@@ -1,0 +1,50 @@
+{
+  "loss_type": "grpo",
+  "epochs": 1,
+  "batch_size": 2,
+  "seed": 42,
+  "samples_per_epoch": 19496,
+  "skipped_lines": [
+    3332,
+    3987,
+    5013,
+    5534,
+    12338,
+    14344
+  ],
+  "steps_per_epoch": 9748,
+  "total_steps": 9748,
+  "total_responses": 116976,
+  "sft_sha256": "d2293c421e79cfcdd201060bc88ed949a838f546c097c471f6e8da0df15b3914",
+  "rlaif_sha256": "8c6634db971fa34b0217f7db4f7c30684f57d20bbb771eb717f1b5aeacb089ba",
+  "generation": {
+    "do_sample": true,
+    "num_return_sequences": 6,
+    "temperature": 0.8,
+    "top_p": 0.85,
+    "top_k": 50,
+    "eos_token_id": 2,
+    "pad_token_id": 0,
+    "max_new_tokens": 1024
+  },
+  "thinking_ratio": 0.9,
+  "system_ratio": 0.2,
+  "max_prompt": 768,
+  "lr": 3e-07,
+  "beta": 0.1,
+  "clip": 0.2,
+  "cispo_cap": 5.0,
+  "grad_clip": 1.0,
+  "old_policy": "one_update_detached_raw_logp",
+  "files": {
+    "train_grpo.py": "bd2e7e2d3b4fcd176134d7f2556399b3f34186ed020769cd16517e924d669420",
+    "assembly_lab.py": "1e4c22d8aa7c3bc107e28729dd5ce4dfe88e03fd69122d00a8839de3eaea3f58",
+    "sft_data.py": "32d73c8dd2a76d639386913555304c3f08f07d8de281f36bd170fb1bd5d6d9d4",
+    "Tiny_transformer.py": "cdb83975164c9a7932abda4c7fa3c1a608f343fa1a5850b1dad6f0efb5c41a3d",
+    "RotaryEmbedding.py": "8fece9e4ccca7045850909702a231f5c2874c021bf855bfb68a62e6fe0130ed5",
+    "pretrain_data.py": "f00e10aa32872aad8036a81743ffb86549fd971583766a8d2d16d170a06d8917",
+    "eval_reward.py": "38c928a93bab310d68a6aba172919bd2e3b1e9d06494cf05ec406d60deb3276c",
+    "prepare_assets.py": "cb8226783304f16f1da07bc3f27e7fb66cc9a717af4e6c748a49b7dd10f9eed2",
+    "config.json": "5c096198a98ed68a83306adceab9013015a7dde16546962f593fca6c31e91c89"
+  }
+}
