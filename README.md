@@ -1,4 +1,4 @@
-# Mini-LM · 从零实现 MiniMind-3 Dense
+# diy-minimind · 从零实现 MiniMind-3 Dense
 
 **在一张 RTX 5090 上，从随机初始化训练一个 63.91M 参数的中文语言模型，再用同一份 SFT 权重，分别尝试单轮强化学习和多轮工具调用。**
 
